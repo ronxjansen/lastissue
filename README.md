@@ -6,7 +6,7 @@
 
 **Plaintext, local-first issue tracker.**
 
-Plaintext local issue tracker based on mbox file format, with a 
+Plaintext local issue tracker based on the mbox file format, with a
 desktop app for humans and a CLI for AI agents. No server. No database.
 
 [![Release](https://img.shields.io/github/v/release/ronxjansen/lastissue?style=flat-square&color=84cc16)](https://github.com/ronxjansen/lastissue/releases/latest)
@@ -25,24 +25,22 @@ desktop app for humans and a CLI for AI agents. No server. No database.
 
 ## Why lastissue?
 
-I wanted a dead-simple, boring issue tracker that is optimized for LLM usage, 
-but also intuitive. It's heavily inspired on how modern issue tracker work, 
-but also on the file-over-app philosophy from Obisidian. I did not want any
-dependencies and yet a fast, pretty, local- and AI-first issue tracker. I tried
-to 
+I wanted a dead-simple, boring issue tracker that is optimized for LLM usage,
+but also intuitive to use both for humans and agents. It's heavily inspired by modern issue trackers,
+while adopting the Obsidian file-over-app philosophy. I did not want any
+dependencies, and yet I wanted a fast, pretty, local- and AI-first issue tracker.
 
-- 📄 **Plaintext mbox file formats.** Every issue is one `.mbox` file in `issues/`. Read it with
-  `cat`, search it with `grep`, open it in `mutt -f`.
-- 🌿 **Git agnostic.** Branch, review and merge issues with the same pull
-  request that fixes them. Works offline, on a plane, forever. Or just gitignore
-  the entire directory if you want to keep them out of git. 
-- 🤖 **Built for agents.** Claude Code, Codex, Cursor and friends can create,
+- **Plaintext mbox file format.** Every issue is one `.mbox` file in `issues/`. Read it with `cat`, search it with `grep`, open it in `mutt -f`.
+- **Git agnostic.** Branch, review and merge issues with the same pull
+  request that fixes them. Works offline. Or just gitignore
+  the entire directory if you want to keep them out of git.
+- **Built for agents.** Claude Code, Codex, Cursor and friends can create,
   triage and comment on issues with a CLI whose `--help` is the whole manual.
-- 🖥️ **Intuitive and fast desktop app.** List and board views, a `⌘K` command
+- **Intuitive and fast desktop app.** List and board views, a `⌘K` command
   palette, keyboard-first everything, light and dark themes.
-- ⚡ **Fast at scale.** Parallel scans and no index to rebuild. The app stays
+- **Fast at scale.** Parallel scans and no index to rebuild. The app stays
   smooth at 50,000 issues.
-- 🚚 **Bring your backlog.** One command imports a Linear project or team,
+- **Bring your backlog.** One command imports a Linear project or team,
   comments included.
 
 <div align="center">
@@ -51,15 +49,32 @@ to
 
 ## Why mbox?
 
-Issues are essentially conversations. 50 years ago issues were email threads send to a 
-whole group of maintainers. Today the essence of managing issues has not changed, only 
-the interface has changed dramatically. Each issue was a single file with a few headers 
-on top and its comments stacked underneath as messages. 
+Issues are essentially conversations. 50 years ago, issues were email threads sent to a
+whole group of maintainers. The essence of managing issues has not changed; only
+the interface has changed dramatically. 
 
-Since I wanted to build something that is flexible to use and hopefully withstand the test 
-of time, I wanted to build on dead boring fundamentals. And what is simpler then a plaintext 
-file format with a bunch of conventions built-in, that is supported by a wide variety 
+With mbox each issue is a single file with a few headers; comments are appended below the core body. 
+
+Since I wanted to build something that is flexible to use and hopefully withstands the test
+of time, I wanted to build on dead boring fundamentals. And what is simpler than a plaintext
+file format with a bunch of conventions built in, that is supported by a wide variety
 of protocols?
+
+```text
+From 7hq2mz@lastissue Mon Nov  2 13:05:56 2026
+Message-ID: <01JBXK…7HQ2MZ@lastissue>
+From: Ron <ron@example.com>
+To: claude@agent
+Subject: Login crashes on empty password
+X-Issue-State: todo
+X-Priority-Level: high
+Keywords: bug, auth
+
+Submitting the login form with an empty password panics the server.
+```
+
+Comments and history are more messages in the same file. The full format is in
+[`crates/core/README.md`](crates/core/README.md).
 
 ## Quick start
 
@@ -112,7 +127,7 @@ make install   # CLI into ~/.cargo/bin, app into /Applications
 
 ## Built for AI agents
 
-Agents don't need an MCP server, an API token or a browser. Just point it at the CLI. 
+Agents don't need an MCP server, an API token or a browser. Just point them at the CLI.
 
 ```sh
 # Find work that isn't blocked by anything
@@ -125,9 +140,9 @@ lastissue issue update 7hq2mz --state in-progress
 lastissue comment create 7hq2mz --body "Root cause: unwrap() in auth.rs:41. Fix in #212."
 ```
 
-- **Plain text.** Output is plain RFC 5322 headers, an easy to read for both humans and 
-  LLMs. 
-- **Errors that teach.** A bad value names every valid one, so the agent fixes
+- **Plain text.** Output is plain RFC 5322 headers, easy to read for both humans and
+  LLMs.
+- **Errors that teach.** A bad input value names every valid one, so the agent can fix
   itself on the next try.
 - **Search with context.** `--search` tells you where each hit is: subject,
   body or comment *n*, with a snippet.
@@ -136,7 +151,7 @@ lastissue comment create 7hq2mz --body "Root cause: unwrap() in auth.rs:41. Fix 
 
 ## Filters
 
-The same filter operators works in the CLI and in the app:
+The same filter operators work in the CLI and in the app:
 
 ```text
 is:ready @me                     ready to start, assigned to me
@@ -144,26 +159,6 @@ state:in-review label:auth       auth issues waiting for review
 p:urgent due:<7d                 urgent and due within a week
 project:billing "webhook retry"  phrase search inside one project
 ```
-
-## Mbox
-
-Open any file and you can read it. It's essentially just old fashioned email:
-
-```text
-From 7hq2mz@lastissue Mon Nov  2 13:05:56 2026
-Message-ID: <01JBXK…7HQ2MZ@lastissue>
-From: Ron <ron@example.com>
-To: claude@agent
-Subject: Login crashes on empty password
-X-Issue-State: todo
-X-Priority-Level: high
-Keywords: bug, auth
-
-Submitting the login form with an empty password panics the server.
-```
-
-Comments and history are more messages in the same file. The full format is in
-[`crates/core/README.md`](crates/core/README.md).
 
 ## Development
 

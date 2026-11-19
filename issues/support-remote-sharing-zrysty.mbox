@@ -5,7 +5,7 @@ From: Ron Jansen <ronxjansen@gmail.com>
 To: Ron Jansen <ronxjansen@gmail.com>
 Subject: Support remote sharing
 X-Issue-State: backlog
-X-Edited: Fri, 6 Nov 2026 11:51:56 +0100
+X-Edited: Mon, 9 Nov 2026 12:06:26 +0100
 Content-Type: text/markdown; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
@@ -13,6 +13,23 @@ To fully implement the vision we need to also support remote sharing issues usin
 
 * [ ] How is authentication members handled?
 * [ ] How to handle admin related metadata/settings?
+
+To enable remote sharing we need more an auditlog or event based document style, then  we have now with mbox. To replicate state over the server in a reliable way we need a stream of events.
+
+The whole idea is that agents can read and write to the issue themselves, without any tools. This creates a conflict with how to handle remote sharing.
+
+We can use mbox as a dumb representation of the internal log of events for a single issue, but this way agents can only read an issue and never write to it. Which will go wrong at some point.
+
+Or we can create a stream of events based on every diff for every file that is replicated remote. This way the cli becomes much more heavy and needs to listen to active file changes and needs it to be online quit a lot for it to usable.
+
+Maildir might resolve a few issues in this area, but still does not offer conflict resolution out of the box.
+
+The goal of remote sharing is
+
+* ideally a low friction solution to allow for remote collebartion; if we can make it robust it would be optimal to just use plain mail servers as a remote sharing point. however conflict resolution is a challenge
+* users can communicate with other users, using projects, threads and comments and more. 
+* it MUST be robust; if 2 users change the title of an issue at the same time we need gaurantees that one of the wins. same with commenting, updating text, etc. 
+* we want to keep the solution AI native by design; agents should be able to read and write to issues in a very intutive way.
 
 From 5pwqrs@lastissue Fri Nov  6 11:50:21 2026
 Message-ID: <01M6R7P7GVQHVVYWZ1795PWQRS@lastissue>
@@ -40,4 +57,17 @@ Content-Type: text/markdown; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 state: todo → backlog
+
+From 5gdrfm@lastissue Mon Nov  9 11:58:24 2026
+Message-ID: <01M6ZZB4BX31D2PGV90X5GDRFM@lastissue>
+Date: Mon, 9 Nov 2026 11:58:24 +0100
+From: Ron Jansen <ronxjansen@gmail.com>
+Subject: Re: Support remote sharing
+In-Reply-To: <01M6R7P3JD503PVQFCP4ZRYSTY@lastissue>
+References: <01M6R7P3JD503PVQFCP4ZRYSTY@lastissue>
+X-Issue-Event: update
+Content-Type: text/markdown; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+body: edited
 

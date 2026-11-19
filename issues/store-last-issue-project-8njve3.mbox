@@ -3,9 +3,22 @@ Message-ID: <01M6ZT8YQFG0KF0E36AG8NJVE3@lastissue>
 Date: Mon, 9 Nov 2026 10:29:50 +0100
 From: Ron Jansen <ronxjansen@gmail.com>
 Subject: Store last issue project
-X-Issue-State: backlog
+X-Issue-State: done
 Content-Type: text/markdown; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Current lastmail gui opens in an error state
+
+From w7es6e@lastissue Mon Nov  9 11:57:55 2026
+Message-ID: <01M6ZZA83SSJ29E68JM9W7ES6E@lastissue>
+Date: Mon, 9 Nov 2026 11:57:55 +0100
+From: Ron Jansen <ronxjansen@gmail.com>
+Subject: Re: Store last issue project
+In-Reply-To: <01M6ZT8YQFG0KF0E36AG8NJVE3@lastissue>
+References: <01M6ZT8YQFG0KF0E36AG8NJVE3@lastissue>
+X-Issue-Event: update
+Content-Type: text/markdown; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+state: backlog → done
 
