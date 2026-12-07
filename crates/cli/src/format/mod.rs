@@ -124,7 +124,7 @@ fn truncate(s: &str, max: usize) -> String {
     }
 }
 
-/// `7hq2mz  todo  high  bug,auth  Login crashes…`
+/// `7hq2mz  Login crashes…  todo  high  bug,auth`
 pub fn brief(r: &IssueRef, head: &Msg, color: bool) -> String {
     let state = state_of(head);
     let prio = priority_of(head);
@@ -140,10 +140,10 @@ pub fn brief(r: &IssueRef, head: &Msg, color: bool) -> String {
         ("", "", "")
     };
     format!(
-        "{:<8}  {sc}{:<11}{reset}  {pc}{:<6}{reset}  {labels}  {}\n",
+        "{:<8}  {:<72}  {sc}{:<11}{reset}  {pc}{:<6}{reset}  {labels}\n",
         r.id,
+        truncate(head.get("Subject").unwrap_or(""), 72),
         state.as_str(),
         prio.map_or("-", Priority::as_str),
-        truncate(head.get("Subject").unwrap_or(""), 72)
     )
 }

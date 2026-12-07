@@ -3,4 +3,4 @@ source: tests/cli.rs
 expression: text
 ---
 X-Root: [ROOT]
-[A]    todo         urgent  -  Blocked work
+[A]    Blocked work                                                              todo         urgent  -

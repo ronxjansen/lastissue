@@ -272,7 +272,10 @@ fn list_filters_sort_and_truncation() {
     let titles = |out: String| -> Vec<String> {
         out.lines()
             .filter(|l| !l.starts_with("X-"))
-            .map(|l| l.split("  ").last().unwrap().trim().to_string())
+            .map(|l| {
+                let rest = l.split_once(' ').unwrap().1.trim_start();
+                rest.split("  ").next().unwrap().trim().to_string()
+            })
             .collect()
     };
     // Default: path order (filename = slug-id).

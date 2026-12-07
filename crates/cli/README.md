@@ -112,7 +112,7 @@ stdout is a TTY.
   X-Path: new-feature-45aef68/login-crashes-on-empty-7hq2mz.mbox
   ```
   Every list also reports which root it used (`X-Root`).
-- **`--brief`**: one line per issue, `7hq2mz  todo  high  bug,auth  Login crashes…`.
+- **`--brief`**: one line per issue, `7hq2mz  Login crashes…  todo  high  bug,auth`.
 - **Paging:** `--limit` defaults to 50; `0` is unlimited. `--offset N` skips
   N. When more exist, a final record says how to continue:
   `X-Next: --offset 50`. No total count.

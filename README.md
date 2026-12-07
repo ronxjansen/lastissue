@@ -99,8 +99,6 @@ your-project/
 
 ## Install
 
-### Download
-
 Grab the latest build from [**Releases**](https://github.com/ronxjansen/lastissue/releases/latest):
 
 | Platform | CLI | Desktop app |

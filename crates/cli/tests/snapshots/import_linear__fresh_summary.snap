@@ -8,6 +8,6 @@ List-Id: billing revamp <[P].lastissue>
 X-Imported: 3
 X-Updated: 0
 X-Skipped: 0
-38x6ps    todo         urgent  bug  Invoices round wrong
-wtb5qn    in-review    high    bug  Switch to integer cents
-m05xsz    duplicate    medium  bug  Rounding bug again
+38x6ps    Invoices round wrong                                                      todo         urgent  bug
+wtb5qn    Switch to integer cents                                                   in-review    high    bug
+m05xsz    Rounding bug again                                                        duplicate    medium  bug
